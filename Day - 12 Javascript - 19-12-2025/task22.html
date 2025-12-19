@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch Posts from API</title>
+    <style>
+        ul {
+            width: 80%;
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            border: 1px solid #000;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+        h3 {
+            margin: 0 0 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Posts List</h2>
+
+<ul id="postList"></ul>
+
+<script>
+    const apiUrl = "https://jsonplaceholder.typicode.com/posts";
+
+    fetch(apiUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to fetch posts");
+            }
+            return response.json();
+        })
+        .then(posts => {
+            const list = document.getElementById("postList");
+
+            posts.forEach(post => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    <h3>${post.title}</h3>
+                    <p>${post.body}</p>
+                `;
+                list.appendChild(li);
+            });
+        })
+        .catch(error => {
+            document.write("Error: " + error.message);
+        });
+</script>
+
+</body>
+</html>

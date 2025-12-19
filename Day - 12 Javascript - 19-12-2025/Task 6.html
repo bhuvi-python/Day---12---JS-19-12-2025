@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+    //Task - 6 Modify a JSON object inside an array and update it.  
+    let users = [
+        { "id": 1, "name": "Bhuvaneswari", "age": 25, "city": "Chennai" },
+        { "id": 2, "name": "Anu", "age": 23, "city": "Bangalore" }
+    ];
+
+    // Modify object inside array
+    users.forEach(user => {
+        if (user.id === 2) {
+            user.city = "Hyderabad";
+        }
+    });
+
+    // Display updated array
+    users.forEach(user => {
+        document.write(
+            "ID: " + user.id + "<br>" +
+            "Name: " + user.name + "<br>" +
+            "Age: " + user.age + "<br>" +
+            "City: " + user.city + "<br><br>"
+        );
+    });
+</script>
+
+</body>
+</html>

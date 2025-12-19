@@ -1,0 +1,72 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch Users by Role</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+        }
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Users with Role: Admin</h2>
+
+<table id="userTable">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+    </tr>
+</table>
+
+<script>
+    const apiUrl = "https://jsonplaceholder.typicode.com/users";
+
+    fetch(apiUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to fetch data");
+            }
+            return response.json();
+        })
+        .then(users => {
+
+            // Assign roles manually (for demo purpose)
+            const usersWithRoles = users.map(user => ({
+                ...user,
+                role: user.id % 2 === 0 ? "Admin" : "User"
+            }));
+
+            // Filter users with role "Admin"
+            const admins = usersWithRoles.filter(user => user.role === "Admin");
+
+            const table = document.getElementById("userTable");
+
+            // Display only Admin users
+            admins.forEach(user => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.role}</td>
+                `;
+                table.appendChild(row);
+            });
+        })
+        .catch(error => {
+            document.write("Error: " + error.message);
+        });
+</script>
+
+</body>
+</html>

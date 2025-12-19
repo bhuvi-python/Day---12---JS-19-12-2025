@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 4 – LocalStorage</title>
+</head>
+<body>
+
+<script>
+    //Task - 4 Store an array of objects in LocalStorage as JSON and retrieve it.  
+    // Step 1: Create an array of objects
+    const users = [
+        { name: "Bhuvaneswari", age: 25, city: "Chennai" },
+        { name: "Anu", age: 23, city: "Bangalore" }
+    ];
+
+    // Step 2: Store array in LocalStorage as JSON
+    localStorage.setItem("usersData", JSON.stringify(users));
+
+    // Step 3: Retrieve JSON data from LocalStorage
+    const storedUsers = JSON.parse(localStorage.getItem("usersData"));
+
+    // Step 4: Display retrieved data
+    document.write("<h3>Task - 4: Stored and Retrieved Data</h3>");
+
+    storedUsers.forEach(user => {
+        document.write(
+            "Name: " + user.name + "<br>" +
+            "Age: " + user.age + "<br>" +
+            "City: " + user.city + "<br><br>"
+        );
+    });
+</script>
+
+</body>
+</html>

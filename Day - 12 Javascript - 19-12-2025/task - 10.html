@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+    //Task - 10 Create a function that adds new objects to an existing JSON file.  
+    let users = [
+        { "id": 1, "name": "Bhuvaneswari", "age": 25, "city": "Chennai" },
+        { "id": 2, "name": "Anu", "age": 23, "city": "Bangalore" }
+    ];
+
+    // Function to add new object
+    function addUser(newUser) {
+        users.push(newUser);
+    }
+
+    // Add new object
+    addUser({ "id": 3, "name": "Ravi", "age": 30, "city": "Hyderabad" });
+
+    document.write("<h3>Updated Users Data</h3>");
+
+    users.forEach(user => {
+        document.write(
+            "ID: " + user.id + "<br>" +
+            "Name: " + user.name + "<br>" +
+            "Age: " + user.age + "<br>" +
+            "City: " + user.city + "<br><br>"
+        );
+    });
+</script>
+
+</body>
+</html>

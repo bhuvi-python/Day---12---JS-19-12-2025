@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "name": "Bhuvaneswari",
+      "age": 25,
+      "city": "Chennai"
+    },
+    {
+      "name": "Anu",
+      "age": 23,
+      "city": "Bangalore"
+    }
+  ]
+}

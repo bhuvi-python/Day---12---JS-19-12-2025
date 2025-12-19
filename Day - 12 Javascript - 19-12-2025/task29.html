@@ -1,0 +1,42 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Exchange Rates</title>
+
+    <style>
+        .rate-box {
+            width: 300px;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 10px;
+            background: #f2f2f2;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-family: Arial;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    fetch("https://open.er-api.com/v6/latest/USD")
+        .then(response => response.json())
+        .then(data => {
+
+            document.write("<h2>Currency Exchange Rates (Base: USD)</h2>");
+            document.write("<div class='rate-box'>");
+
+            document.write("USD to INR: " + data.rates.INR + "<br>");
+            document.write("USD to EUR: " + data.rates.EUR + "<br>");
+            document.write("USD to GBP: " + data.rates.GBP + "<br>");
+            document.write("USD to JPY: " + data.rates.JPY + "<br>");
+
+            document.write("</div>");
+        })
+        .catch(error => {
+            document.write("Failed to load exchange rates");
+        });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch API Pagination</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .post {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Posts (Pagination)</h2>
+
+<div id="posts"></div>
+
+<button onclick="prevPage()">Previous</button>
+<button onclick="nextPage()">Next</button>
+
+<script>
+    let currentPage = 1;
+    const limit = 5; // items per page
+
+    function fetchPosts() {
+        fetch(`https://jsonplaceholder.typicode.com/posts?_page=${currentPage}&_limit=${limit}`)
+            .then(response => response.json())
+            .then(data => {
+                const postsDiv = document.getElementById("posts");
+                postsDiv.innerHTML = "";
+
+                data.forEach(post => {
+                    postsDiv.innerHTML += `
+                        <div class="post">
+                            <h4>${post.title}</h4>
+                            <p>${post.body}</p>
+                        </div>
+                    `;
+                });
+            });
+    }
+
+    function nextPage() {
+        currentPage++;
+        fetchPosts();
+    }
+
+    function prevPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            fetchPosts();
+        }
+    }
+
+    // Load first page on page load
+    fetchPosts();
+</script>
+
+</body>
+</html>

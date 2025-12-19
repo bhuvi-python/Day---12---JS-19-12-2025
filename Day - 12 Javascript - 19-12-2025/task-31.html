@@ -1,0 +1,65 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>API Error Handling</title>
+
+    <style>
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: Arial;
+            text-align: center;
+        }
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    fetch("https://open.er-api.com/v6/latest/USD")
+        .then(response => {
+            // Handle HTTP errors
+            if (!response.ok) {
+                throw new Error("HTTP Error: " + response.status);
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Handle API-level errors
+            if (data.result !== "success") {
+                throw new Error("API Error");
+            }
+
+            document.write(`
+                <div class="box success">
+                    <h3>Currency Exchange Rates</h3>
+                    USD to INR: ${data.rates.INR} <br>
+                    USD to EUR: ${data.rates.EUR} <br>
+                    USD to GBP: ${data.rates.GBP}
+                </div>
+            `);
+        })
+        .catch(error => {
+            // Graceful error message
+            document.write(`
+                <div class="box error">
+                    <h3>Error</h3>
+                    <p>Unable to load data. Please try again later.</p>
+                </div>
+            `);
+            console.error(error);
+        });
+</script>
+
+</body>
+</html>

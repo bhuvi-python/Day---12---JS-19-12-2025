@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<!--Task - 8.Sort an array of objects stored in JSON by a specific property (e.g., price, age). --> 
+<script>
+    let users = [
+        { "name": "Bhuvaneswari", "age": 25, "city": "Chennai" },
+        { "name": "Anu", "age": 23, "city": "Bangalore" },
+        { "name": "Ravi", "age": 30, "city": "Hyderabad" }
+    ];
+
+    // Sort by age (ascending)
+    users.sort((a, b) => a.age - b.age);
+
+    document.write("<h3>Users Sorted by Age</h3>");
+
+    users.forEach(user => {
+        document.write(
+            "Name: " + user.name + "<br>" +
+            "Age: " + user.age + "<br>" +
+            "City: " + user.city + "<br><br>"
+        );
+    });
+</script>
+
+</body>
+</html>

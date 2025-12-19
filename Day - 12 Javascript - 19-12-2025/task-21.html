@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Joke</title>
+
+    <style>
+        .joke-box {
+            width: 400px;
+            padding: 20px;
+            margin: 50px auto;
+            border-radius: 10px;
+            background: #f9f9f9;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-family: Arial;
+            text-align: center;
+        }
+        .setup {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .punchline {
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    fetch("https://official-joke-api.appspot.com/random_joke")
+        .then(response => response.json())
+        .then(joke => {
+            document.write(`
+                <div class="joke-box">
+                    <h3>Task - 21 😂 Random Joke</h3>
+                    <p class="setup">${joke.setup}</p>
+                    <p class="punchline">${joke.punchline}</p>
+                </div>
+            `);
+        })
+        .catch(error => {
+            document.write("Failed to load joke");
+        });
+</script>
+
+</body>
+</html>

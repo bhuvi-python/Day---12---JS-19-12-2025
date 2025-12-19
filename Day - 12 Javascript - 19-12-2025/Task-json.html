@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Json Programs</title>
+</head>
+<body>
+  <script>
+    //Task - 1 Convert a JavaScript object to a JSON string using JSON.stringify().  
+    // JavaScript object
+    const user = {
+    name: "Bhuvaneswari",
+    age: 25,
+    city: "Chennai",
+    isActive: true
+};
+
+// Convert object to JSON string
+const jsonString = JSON.stringify(user);
+
+document.write("<h4>Task - 1 Convert a JavaScript object to a JSON string using JSON.stringify()</h4>"+"<br><br>"+jsonString);
+
+</script> <hr>
+<script>
+    // Task - 2 Convert a JSON string back to a JavaScript object using JSON.parse()
+
+    // JSON STRING
+    const user1 = `{
+        "name": "Bhuvaneswari",
+        "age": 25,
+        "city": "Chennai",
+        "isActive": true
+    }`;
+
+    // Convert JSON string to JavaScript Object
+    const jsonObject = JSON.parse(user1);
+
+    document.write("<h4>Task - 2 Convert a JSON string back to a JavaScript object using JSON.parse()</h4><br><br>");
+    document.write("Name: " + jsonObject.name + "<br>");
+    document.write("Age: " + jsonObject.age + "<br>");
+    document.write("City: " + jsonObject.city + "<br>");
+    document.write("Active: " + jsonObject.isActive);
+</script><hr>
+
+<script>
+    //task-14.Convert a nested JavaScript object into a JSON string using JSON.stringify().
+    const user2 = {
+        name: "Bhuvaneswari",
+        age: 25,
+        address: {
+            city: "Chennai",
+            state: "Tamil Nadu",
+            pincode: 600001
+        },
+        skills: ["HTML", "CSS", "JavaScript"]
+    };
+
+    // Convert nested object to JSON string
+    const jsonString1 = JSON.stringify(user);
+
+    document.write("<h3>Task-14 Nested Object converted to JSON</h3>");
+    document.write(jsonString1);
+</script><hr>
+
+<script>
+    //task - 15 Parse a JSON string that contains an array of objects and log each object.
+      // JSON string containing an array of objects
+    const jsonString2 = `[
+        { "id": 1, "name": "Bhuvaneswari", "age": 25 },
+        { "id": 2, "name": "Anu", "age": 23 },
+        { "id": 3, "name": "Ravi", "age": 30 }
+    ]`;
+
+    // Parse JSON string to JavaScript array
+    const users = JSON.parse(jsonString2);
+
+    document.write("<h3>Task - 15 Parsed JSON Data</h3>");
+
+    // Display each object using document.write
+    users.forEach(user => {
+        document.write(
+            "ID: " + user.id + "<br>" +
+            "Name: " + user.name + "<br>" +
+            "Age: " + user.age + "<br><br>"
+        );
+    });
+</script><hr>
+      
+<script>
+    //Task -17 Store a JSON object in Local Storage and retrieve it after page refresh. 
+   
+    // JSON Object
+    const user3 = {
+        name: "Bhuvaneswari",
+        age: 25,
+        city: "Chennai",
+        isActive: true
+    };
+
+    // Store JSON object in LocalStorage (only once)
+    if (!localStorage.getItem("userData")) {
+        localStorage.setItem("userData", JSON.stringify(user3));
+    }
+
+    // Retrieve JSON object after page refresh
+    const storedUser = JSON.parse(localStorage.getItem("userData"));
+
+    // Display data using document.write
+    document.write("<h3>Task - 17 Stored User Data (After Refresh)</h3>");
+    document.write("Name: " + storedUser.name + "<br>");
+    document.write("Age: " + storedUser.age + "<br>");
+    document.write("City: " + storedUser.city + "<br>");
+    document.write("Active: " + storedUser.isActive);
+ </script><hr>
+
+ <script>
+    //Task - 
+ </script>
+
+
+
+
+</body>
+</html>

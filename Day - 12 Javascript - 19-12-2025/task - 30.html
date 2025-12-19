@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Load Data on Button Click</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .user {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Load Users Data</h2>
+
+<button onclick="loadData()">Load Data</button>
+
+<div id="output"></div>
+
+<script>
+    function loadData() {
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => response.json())
+            .then(data => {
+                let output = "";
+
+                data.forEach(user => {
+                    output += `
+                        <div class="user">
+                            <strong>Name:</strong> ${user.name}<br>
+                            <strong>Email:</strong> ${user.email}<br>
+                            <strong>City:</strong> ${user.address.city}
+                        </div>
+                    `;
+                });
+
+                document.getElementById("output").innerHTML = output;
+            })
+            .catch(error => {
+                document.getElementById("output").innerHTML = "Error loading data";
+            });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Object in JSON Array</title>
+</head>
+<body>
+
+<h2>Find Object in JSON Array</h2>
+
+<script>
+    // JSON array of objects
+    const users = [
+        { id: 1, name: "Bhuvi", age: 25 },
+        { id: 2, name: "Yuva", age: 30 },
+        { id: 3, name: "Anu", age: 22 }
+    ];
+
+    // Property value to search
+    const searchName = "Yuva";
+
+    // Find object based on property value
+    const result = users.find(user => user.name === searchName);
+
+    // Display result
+    if (result) {
+        document.write("User Found <br><br>");
+        document.write("ID: " + result.id + "<br>");
+        document.write("Name: " + result.name + "<br>");
+        document.write("Age: " + result.age);
+    } else {
+        document.write("User not found");
+    }
+</script>
+
+</body>
+</html>

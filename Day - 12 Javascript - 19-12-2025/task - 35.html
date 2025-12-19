@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loading Spinner Example</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        /* Spinner */
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .user {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>User Data</h2>
+
+<!-- Loading Spinner -->
+<div id="loader" class="spinner"></div>
+
+<!-- Data Container -->
+<div id="data"></div>
+
+<script>
+    fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => response.json())
+        .then(users => {
+            // Hide spinner
+            document.getElementById("loader").style.display = "none";
+
+            const dataDiv = document.getElementById("data");
+
+            users.forEach(user => {
+                dataDiv.innerHTML += `
+                    <div class="user">
+                        <strong>${user.name}</strong><br>
+                        Email: ${user.email}<br>
+                        City: ${user.address.city}
+                    </div>
+                `;
+            });
+        })
+        .catch(error => {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("data").innerHTML = "Failed to load data";
+        });
+</script>
+
+</body>
+</html>

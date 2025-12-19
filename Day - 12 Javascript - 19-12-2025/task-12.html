@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON Dropdown</title>
+</head>
+<body>
+
+<h3>Select City</h3>
+
+<select id="cityDropdown">
+    <option value="">-- Select City --</option>
+</select>
+
+<script>
+    // Fetch JSON file
+    fetch("data12.json")
+        .then(response => response.json())
+        .then(data => {
+            const dropdown = document.getElementById("cityDropdown");
+
+            data.cities.forEach(city => {
+                const option = document.createElement("option");
+                option.value = city;
+                option.textContent = city;
+                dropdown.appendChild(option);
+            });
+        })
+        .catch(error => {
+            console.log("Error loading JSON:", error);
+        });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Cards</title>
+
+    <style>
+        .card {
+            width: 220px;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            background: #f2f2f2;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: inline-block;
+            font-family: Arial;
+        }
+        .city {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<!-- Task 19.Fetch weather data for multiple cities and display them in separate cards.-->
+<script>
+    // Cities with latitude & longitude
+    const cities = [
+        { name: "Chennai", lat: 13.0827, lon: 80.2707 },
+        { name: "Bangalore", lat: 12.9716, lon: 77.5946 },
+        { name: "Delhi", lat: 28.6139, lon: 77.2090 }
+    ];
+
+    document.write("<h2>Weather Report</h2>");
+
+    cities.forEach(city => {
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current_weather=true`)
+            .then(response => response.json())
+            .then(data => {
+                document.write(`
+                    <div class="card">
+                        <div class="city">${city.name}</div>
+                        <p>Temperature: ${data.current_weather.temperature} °C</p>
+                        <p>Wind Speed: ${data.current_weather.windspeed} km/h</p>
+                    </div>
+                `);
+            });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Gallery using Fetch API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card p {
+            padding: 10px;
+            margin: 0;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📸 Image Gallery</h2>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+    const apiUrl = "https://picsum.photos/v2/list?page=1&limit=12";
+
+    fetch(apiUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load images");
+            }
+            return response.json();
+        })
+        .then(images => {
+            const gallery = document.getElementById("gallery");
+
+            images.forEach(img => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML = `
+                    <img src="https://picsum.photos/id/${img.id}/400/300" alt="Image">
+                    <p>Photo by ${img.author}</p>
+                `;
+
+                gallery.appendChild(card);
+            });
+        })
+        .catch(error => {
+            document.body.innerHTML +=
+                `<p style="color:red;text-align:center;">${error.message}</p>`;
+        });
+</script>
+
+</body>
+</html>

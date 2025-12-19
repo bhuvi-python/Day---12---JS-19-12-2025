@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+    //Task - 7 Filter JSON data to display only objects matching a specific condition.  
+    const users = [
+        { "id": 1, "name": "Bhuvaneswari", "age": 25, "city": "Chennai" },
+        { "id": 2, "name": "Anu", "age": 23, "city": "Bangalore" },
+        { "id": 3, "name": "Ravi", "age": 30, "city": "Chennai" }
+    ];
+
+    // Filter condition
+    const filteredUsers = users.filter(user => user.age > 24);
+
+    document.write("<h3>Filtered Users</h3>");
+
+    filteredUsers.forEach(user => {
+        document.write(
+            "Name: " + user.name + "<br>" +
+            "Age: " + user.age + "<br>" +
+            "City: " + user.city + "<br><br>"
+        );
+    });
+</script>
+
+</body>
+</html>
